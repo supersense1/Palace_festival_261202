@@ -1,0 +1,379 @@
+
+/* ==============================
+   1. 글로벌 설정
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --max-width: 700px;
+    --margin: 20px;
+    --columns: 4;
+    --gutter: 16px;
+    --title-size: 22px;
+    --title-weight: 500;
+    --title-color: #000000;
+}
+
+body {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+input {
+    font-family: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==============================
+   2. 전체 프레임
+============================== */
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   3. 공통 그리드
+============================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: var(--gutter);
+}
+
+
+/* ==============================
+   4. 공통 헤더
+============================== */
+
+.header {
+    width: 100%;
+    height: 60px;
+    padding: 0 var(--margin);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* 로고 */
+
+.logo img {
+    width: 76px;
+    height: auto;
+}
+
+
+/* 헤더 메뉴 */
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-menu a,
+.header-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000000;
+}
+
+
+/* Lucide 아이콘 */
+
+.header-menu svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+}
+
+
+/* Iconify 아이콘 */
+
+.header-menu iconify-icon {
+    font-size: 24px;
+}
+
+
+/* ==============================
+   5. 메인 콘텐츠
+============================== */
+
+main {
+    width: 100%;
+    padding: 0 var(--margin);
+}
+
+
+/* ==============================
+   6. 회원가입 섹션
+============================== */
+
+.join-section {
+    width: 100%;
+    max-width: 500px;
+
+    margin: 12px auto 0;
+    padding-bottom: 60px;
+}
+
+
+/* ==============================
+   7. 회원가입 타이틀
+============================== */
+
+.join-heading {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.join-heading h1 {
+    font-size: 30px;
+    font-weight: 500;
+    color: #000000;
+}
+
+.join-heading p {
+    margin-top: 8px;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    word-break: keep-all;
+}
+
+
+/* ==============================
+   8. 회원가입 입력 영역
+============================== */
+
+.form-fields {
+    width: 100%;
+    padding: 0 17px;
+}
+
+
+/* 입력 그룹 */
+
+.form-group {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+
+/* 입력란 제목 */
+
+.form-group label {
+    display: block;
+
+    margin-left: 8px;
+    margin-bottom: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* 입력란 디자인 */
+
+.form-group input {
+    display: block;
+
+    width: 100%;
+    height: 26px;
+
+    padding: 0 8px;
+
+    border: 1px solid #888888;
+    border-radius: 4px;
+
+    background-color: #ffffff;
+
+    font-size: 14px;
+    color: #000000;
+}
+
+
+/* 입력란 선택 시 */
+
+.form-group input:focus {
+    outline: 1px solid #888888;
+}
+
+
+/* 입력란 하단 안내 문구 */
+
+.input-guide {
+    margin-top: 6px;
+    margin-left: 8px;
+
+    font-size: 12px;
+    font-weight: 400;
+    color: #999999;
+
+    line-height: 1.5;
+}
+
+
+/* 이름 입력란 위쪽 간격 */
+
+.name-group {
+    margin-top: 32px;
+}
+
+
+/* ==============================
+   9. 약관 동의 영역
+============================== */
+
+.agreement-section {
+    width: 100%;
+    margin-top: 28px;
+}
+
+
+/* 공통 체크박스 */
+
+.agreement-section input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+
+/* 모두 동의 */
+
+.all-agreement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 24px 12px;
+
+    border-bottom: 1px solid #888888;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+
+/* 개별 동의 항목 */
+
+.agreement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 10px 24px 0;
+}
+
+.agreement-list label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+
+/* ==============================
+   10. 가입하기 버튼
+============================== */
+
+.join-btn {
+    display: block;
+
+    width: 70%;
+    max-width: 320px;
+    height: 32px;
+
+    margin: 28px auto 0;
+
+    background-color: #ff686e;
+    color: #ffffff;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   11. PC 반응형 (700px 이상)
+============================== */
+
+@media screen and (min-width: 700px) {
+
+    .container {
+        max-width: 700px;
+    }
+
+}
+
+
+/* ==============================
+   12. 모바일 반응형 (500px 이하)
+============================== */
+
+@media screen and (max-width: 500px) {
+
+    .container {
+        width: 100%;
+    }
+
+    .header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 0 20px;
+    }
+
+    .join-section {
+        max-width: 100%;
+    }
+
+    .form-fields {
+        padding: 0 17px;
+    }
+
+}

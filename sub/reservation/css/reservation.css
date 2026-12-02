@@ -1,0 +1,372 @@
+
+/* ==============================
+   1. 글로벌 설정
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --max-width: 700px;
+    --margin: 20px;
+    --columns: 4;
+    --gutter: 16px;
+    --title-size: 22px;
+    --title-weight: 700;
+    --title-color: #000000;
+}
+
+body {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==============================
+   2. 전체 프레임
+============================== */
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   3. 공통 그리드
+============================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: var(--gutter);
+}
+
+
+/* ==============================
+   4. 섹션 타이틀
+============================== */
+
+.section-title {
+    font-size: var(--title-size);
+    font-weight: var(--title-weight);
+    color: var(--title-color);
+}
+
+
+/* ==============================
+   5. 공통 헤더
+============================== */
+
+.header {
+    width: 100%;
+    height: 60px;
+    padding: 0 var(--margin);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* 로고 */
+
+.logo img {
+    width: 76px;
+    height: auto;
+}
+
+
+/* 헤더 메뉴 */
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-menu a,
+.header-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000000;
+}
+
+
+/* Lucide 아이콘 */
+
+.header-menu svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+}
+
+
+/* Iconify 아이콘 */
+
+.header-menu iconify-icon {
+    font-size: 24px;
+}
+
+
+/* ==============================
+   6. 메인 콘텐츠
+============================== */
+
+main {
+    width: 100%;
+    padding: 0 var(--margin);
+}
+
+
+/* ==============================
+   7. 섹션1 : 프로그램 이미지
+============================== */
+
+.section1 {
+    width: 100%;
+    margin-top: 50px;
+}
+
+.section1 img {
+    width: 100%;
+    height: auto;
+}
+
+
+/* ==============================
+   8. 섹션2 : 프로그램 상세 정보
+============================== */
+
+.section2 {
+    width: 100%;
+    margin-top: 28px;
+}
+
+
+/* 프로그램 타이틀 */
+
+.section2 .section-title {
+    text-align: center;
+    word-break: keep-all;
+}
+
+
+/* 프로그램 상세 정보 */
+
+.program-info {
+    width: 100%;
+    max-width: 500px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* 상세 정보 가로 배치 */
+
+.info-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    font-size: 14px;
+    align-items: center;
+}
+
+.info-row span {
+    grid-column: span 1;
+}
+
+.info-row p {
+    grid-column: span 2;
+}
+
+
+/* ==============================
+   9. 섹션3 : 예약 버튼
+============================== */
+
+.section3 {
+    width: 70%;
+    max-width: 320px;
+    margin: 28px auto 0;
+    padding-bottom: 40px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+
+/* 사전예약 버튼 */
+
+.reservation-btn {
+    width: 100%;
+    height: 44px;
+
+    background-color: #ff686e;
+    color: #ffffff;
+
+    border-radius: 30px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* 현장접수 버튼 */
+
+.visit-btn {
+    width: 100%;
+    height: 44px;
+
+    background-color: #ffffff;
+    color: #000000;
+
+    border: 1px solid #999999;
+    border-radius: 30px;
+
+    font-size: 20px;
+    font-weight: 500;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==============================
+   10. 현장접수 안내 팝업
+============================== */
+
+/* 팝업 위치의 기준 */
+
+.tooltip-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+
+/* 팝업 디자인 */
+
+.tooltip {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    background-color: #333333;
+    color: #ffffff;
+
+    padding: 10px 14px;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+
+    z-index: 10;
+
+    /* 평상시에는 숨김 */
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.2s;
+}
+
+
+/* 팝업 위쪽 삼각형 */
+
+.tooltip::before {
+    content: "";
+    position: absolute;
+
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border: 6px solid transparent;
+    border-bottom-color: #333333;
+}
+
+
+/* 마우스를 올리거나 버튼에 포커스하면 팝업 표시 */
+
+.tooltip-wrapper:hover .tooltip,
+.tooltip-wrapper:focus-within .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==============================
+   11. PC 반응형 (700px 이상)
+============================== */
+
+@media screen and (min-width: 700px) {
+
+    .container {
+        max-width: 700px;
+    }
+
+}
+
+
+/* ==============================
+   12. 모바일 반응형 (500px 이하)
+============================== */
+
+@media screen and (max-width: 500px) {
+
+    .container {
+        width: 100%;
+    }
+
+    .header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 0 20px;
+    }
+
+    .tooltip {
+        width: max-content;
+        max-width: calc(100vw - 40px);
+        white-space: normal;
+        text-align: center;
+    }
+
+}

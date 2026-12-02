@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>궁중문화축전 - 로그인</title>
+
+    <!-- 외부 CSS 연결 -->
+    <link rel="stylesheet" href="./css/login.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+</head>
+
+<body>
+
+    <!-- 전체 프레임 -->
+    <div class="container">
+
+        <!-- 공통 헤더 -->
+        <header class="header">
+
+            <!-- 로고 -->
+            <a href="../../index.html" class="logo">
+                <img src="../../img/logo.png" alt="궁중문화축전">
+            </a>
+
+            <!-- 헤더 메뉴 -->
+            <nav class="header-menu">
+
+                <!-- 회원 아이콘 -->
+                <a href="./login.html" aria-label="로그인">
+                    <iconify-icon icon="lucide:user-round"></iconify-icon>
+                </a>
+
+                <!-- 검색 아이콘 -->
+                <button type="button" aria-label="검색">
+                    <i data-lucide="search"></i>
+                </button>
+
+                <!-- 햄버거 메뉴 -->
+                <button type="button" aria-label="메뉴">
+                    <i data-lucide="menu"></i>
+                </button>
+
+            </nav>
+
+        </header>
+
+
+        <!-- 메인 콘텐츠 -->
+        <main>
+
+            <!-- 로그인 전체 영역 -->
+            <section class="login-section">
+
+                <!-- 환영 문구 -->
+                <div class="welcome">
+
+                    <h1>
+                        국가유산진흥원 웹사이트에 오신 것을<br>
+                        환영합니다.
+                    </h1>
+
+                    <p>
+                        로그인하시면 보다 편리하게 서비스 이용이 가능합니다.
+                    </p>
+
+                </div>
+
+
+                <!-- SNS 로그인 영역 -->
+                <div class="sns-login">
+
+                    <h2 class="section-title">SNS 로그인</h2>
+
+                    <!-- 네이버 로그인 -->
+                    <div class="tooltip-wrapper">
+
+                        <button type="button"
+                                class="sns-btn naver-btn"
+                                aria-describedby="naver-tooltip">
+
+                            <iconify-icon icon="simple-icons:naver"></iconify-icon>
+
+                            <span>네이버 아이디로 가입</span>
+
+                        </button>
+
+                        <span class="tooltip"
+                              id="naver-tooltip"
+                              role="tooltip">
+                            현재 미구현 상태입니다.
+                        </span>
+
+                    </div>
+
+
+                    <!-- 카카오 로그인 -->
+                    <div class="tooltip-wrapper">
+
+                        <button type="button"
+                                class="sns-btn kakao-btn"
+                                aria-describedby="kakao-tooltip">
+
+                            <iconify-icon icon="simple-icons:kakaotalk"></iconify-icon>
+
+                            <span>카카오 아이디로 가입</span>
+
+                        </button>
+
+                        <span class="tooltip"
+                              id="kakao-tooltip"
+                              role="tooltip">
+                            현재 미구현 상태입니다.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 일반회원 로그인 영역 -->
+                <div class="member-login">
+
+                    <h2 class="member-title">일반회원 로그인</h2>
+
+                    <!-- 아이디, 비밀번호 및 로그인 버튼 -->
+                    <div class="login-input-area">
+
+                        <!-- 아이디 및 비밀번호 입력란 -->
+                        <div class="input-group">
+
+                            <input type="text"
+                                id="loginId"
+                                placeholder="아이디"
+                                aria-label="아이디">
+
+                            <input type="password"
+                                id="loginPassword"
+                                placeholder="비밀번호"
+                                aria-label="비밀번호">
+
+                        </div>
+
+                        <!-- 로그인 : stars 페이지 이동 -->
+                        <button type="button"
+                                id="loginBtn"
+                                class="login-btn">
+                            로그인
+                        </button>
+
+                    </div>
+
+
+                    <!-- 아이디 및 비밀번호 찾기 -->
+<div class="find-account">
+
+    <!-- 아이디 찾기 -->
+    <div class="find-tooltip-wrapper">
+        <button type="button" aria-describedby="id-tooltip">
+            아이디 찾기
+        </button>
+
+        <span class="tooltip" id="id-tooltip" role="tooltip">
+            현재 미구현 상태입니다.
+        </span>
+    </div>
+
+    <span>/</span>
+
+    <!-- 비밀번호 찾기 -->
+    <div class="find-tooltip-wrapper">
+        <button type="button" aria-describedby="password-tooltip">
+            비밀번호 찾기
+        </button>
+
+        <span class="tooltip" id="password-tooltip" role="tooltip">
+            현재 미구현 상태입니다.
+        </span>
+    </div>
+
+</div>
+
+
+                    <!-- 회원가입 : join 페이지 이동 -->
+                    <a href="../join/join.html" class="join-btn">
+                        사이트 회원가입
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Lucide 아이콘 실행 -->
+
+<script>
+
+    // Lucide 아이콘 실행
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+
+    // 로그인 입력 요소 가져오기
+    const loginId = document.getElementById("loginId");
+    const loginPassword = document.getElementById("loginPassword");
+    const loginBtn = document.getElementById("loginBtn");
+
+
+    // 로그인 기능
+    loginBtn.addEventListener("click", function () {
+
+        const id = loginId.value;
+        const pw = loginPassword.value;
+
+
+        // 아이디와 비밀번호 검사
+        if (id === "admin" && pw === "1234") {
+
+            // 로그인 성공 시 페이지 이동
+            window.location.href =
+                "../join_finished/join_finished.html";
+
+        } else {
+
+            // 로그인 실패 시 팝업
+            alert("현재 미구현 상태입니다.");
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

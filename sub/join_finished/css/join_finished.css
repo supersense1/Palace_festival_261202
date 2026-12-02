@@ -1,0 +1,232 @@
+
+/* ==============================
+   1. 글로벌 설정
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --max-width: 700px;
+    --margin: 20px;
+    --columns: 4;
+    --gutter: 16px;
+    --title-size: 22px;
+    --title-weight: 500;
+    --title-color: #000000;
+}
+
+body {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==============================
+   2. 전체 프레임
+============================== */
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   3. 공통 그리드
+============================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: var(--gutter);
+}
+
+
+/* ==============================
+   4. 공통 헤더
+============================== */
+
+.header {
+    width: 100%;
+    height: 60px;
+    padding: 0 var(--margin);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* 로고 */
+
+.logo img {
+    width: 76px;
+    height: auto;
+}
+
+
+/* 헤더 메뉴 */
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-menu a,
+.header-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #000000;
+}
+
+
+/* Lucide 아이콘 */
+
+.header-menu svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+}
+
+
+/* Iconify 아이콘 */
+
+.header-menu iconify-icon {
+    font-size: 24px;
+}
+
+
+/* ==============================
+   5. 메인 콘텐츠
+============================== */
+
+main {
+    width: 100%;
+    padding: 0 var(--margin);
+}
+
+
+/* ==============================
+   6. 섹션1 : 회원가입 완료
+============================== */
+
+.finished-section {
+    width: 100%;
+    margin-top: 66px;
+    padding-bottom: 60px;
+}
+
+
+/* 회원가입 축하 문구 */
+
+.finished-title {
+    padding-left: 20px;
+
+    font-size: 30px;
+    font-weight: 500;
+    color: #000000;
+
+    line-height: 1.2;
+    text-align: left;
+    word-break: keep-all;
+}
+
+
+/* 궁중문화축전 이미지 영역 */
+
+.finished-image {
+    display: block;
+
+    width: 100%;
+    margin-top: 26px;
+
+    cursor: pointer;
+}
+
+
+/* 궁중문화축전 이미지 */
+
+.finished-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+
+/* 하단 안내 문구 */
+
+.finished-description {
+    margin-top: 24px;
+
+    font-size: 16px;
+    font-weight: 400;
+    color: #000000;
+
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ==============================
+   7. PC 반응형 (700px 이상)
+============================== */
+
+@media screen and (min-width: 700px) {
+
+    .container {
+        max-width: 700px;
+    }
+
+}
+
+
+/* ==============================
+   8. 모바일 반응형 (500px 이하)
+============================== */
+
+@media screen and (max-width: 500px) {
+
+    .container {
+        width: 100%;
+    }
+
+    .header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 0 20px;
+    }
+
+    .finished-title {
+        font-size: clamp(22px, 7.64vw, 30px);
+    }
+
+}

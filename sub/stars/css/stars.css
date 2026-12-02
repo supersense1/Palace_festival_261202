@@ -1,0 +1,530 @@
+
+/* ==============================
+   1. 글로벌 설정
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --max-width: 700px;
+    --margin: 20px;
+    --columns: 4;
+    --gutter: 16px;
+    --title-size: 22px;
+    --title-weight: 500;
+    --title-color: #000000;
+
+    --star-color: #ffea00;
+}
+
+body {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==============================
+   2. 전체 프레임
+============================== */
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   3. 공통 그리드
+============================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: var(--gutter);
+}
+
+
+/* ==============================
+   4. 공통 헤더
+============================== */
+
+.header {
+    width: 100%;
+    height: 60px;
+    padding: 0 var(--margin);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* 로고 */
+
+.logo img {
+    width: 76px;
+    height: auto;
+}
+
+
+/* 헤더 메뉴 */
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-menu a,
+.header-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #000000;
+}
+
+
+/* Lucide 아이콘 */
+
+.header-menu svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+}
+
+
+/* Iconify 아이콘 */
+
+.header-menu iconify-icon {
+    font-size: 24px;
+}
+
+
+/* ==============================
+   5. 메인 콘텐츠
+============================== */
+
+main {
+    width: 100%;
+    padding: 0 var(--margin);
+}
+
+
+/* ==============================
+   6. 섹션1 : 전체 평점
+============================== */
+
+.rating-section {
+    width: 100%;
+    max-width: 500px;
+
+    margin: 48px auto 0;
+}
+
+
+/* 섹션 제목 */
+
+.rating-title {
+    font-size: 30px;
+    font-weight: 700;
+
+    text-align: center;
+    line-height: 1.3;
+
+    margin-bottom: 25px;
+}
+
+
+/* 전체 평점 영역 */
+
+.rating-summary {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    align-items: center;
+
+    padding: 0 13px;
+}
+
+
+/* ==============================
+   7. 왼쪽 : 평균 평점
+============================== */
+
+.rating-average {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* 평균 평점 숫자 */
+
+.average-number {
+    font-size: 52px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+
+/* 평균 평점 별표 */
+
+.average-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    margin-top: 8px;
+}
+
+.average-stars svg {
+    width: 22px;
+    height: 22px;
+
+    stroke: #000000;
+    stroke-width: 1;
+
+    fill: none;
+}
+
+
+/* 노란색으로 채워진 별 */
+
+.average-stars .filled {
+    fill: var(--star-color);
+}
+
+
+/* 전체 리뷰 개수 */
+
+.review-count {
+    margin-top: 10px;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    color: #888888;
+}
+
+
+/* ==============================
+   8. 오른쪽 : 평점 그래프
+============================== */
+
+.rating-chart {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+/* 그래프 한 줄 */
+
+.chart-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* 그래프 숫자 */
+
+.chart-row span {
+    width: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+
+/* 그래프 회색 배경 */
+
+.chart-track {
+    width: 100%;
+    height: 15px;
+
+    background-color: #e3e3e3;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+/* 그래프 노란색 영역 */
+
+.chart-fill {
+    height: 100%;
+
+    background-color: var(--star-color);
+
+    border-radius: 20px;
+}
+
+
+/* ==============================
+   9. 섹션2 : 리뷰 작성
+============================== */
+
+.review-section {
+    width: 100%;
+    max-width: 500px;
+
+    margin: 64px auto 0;
+
+    padding: 0 30px 60px;
+}
+
+
+/* 작성자 정보 */
+
+.review-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+}
+
+
+/* 작성자 이름 */
+
+.review-name {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+
+/* 작성 날짜 */
+
+.review-date {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+
+/* ==============================
+   10. 별점 선택
+============================== */
+
+.select-stars {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 0 13px;
+
+    margin-top: 8px;
+}
+
+
+/* 별점 버튼 */
+
+.star-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    min-width: 0;
+
+    cursor: pointer;
+}
+
+
+/* 기본 별점 : 테두리만 표시 */
+
+.star-btn svg {
+    width: 100%;
+    height: 100%;
+
+    stroke: #000000;
+    stroke-width: 0.6;
+
+    fill: none;
+
+    transition: fill 0.15s ease;
+}
+
+
+/* 선택된 별점 : 노란색 채우기 */
+
+.star-btn.active svg {
+    fill: var(--star-color);
+}
+
+
+/* ==============================
+   11. 리뷰 안내 및 등록 버튼
+============================== */
+
+.review-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-top: 20px;
+    margin-bottom: 14px;
+
+    padding: 0 8px;
+}
+
+
+/* 리뷰 안내 문구 */
+
+.review-guide {
+    font-size: 12px;
+    font-weight: 400;
+
+    color: #aaaaaa;
+}
+
+
+/* 등록 버튼 */
+
+.register-btn {
+    width: 54px;
+    height: 29px;
+
+    flex-shrink: 0;
+
+    background-color: #ff686e;
+    color: #ffffff;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   12. 리뷰 작성 프레임
+============================== */
+
+.review-textarea {
+    display: block;
+
+    width: 100%;
+    height: 115px;
+
+    padding: 15px;
+
+    background-color: #f3f3f3;
+
+    border: 1px solid #000000;
+    border-radius: 15px;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    color: #000000;
+
+    /* 사용자가 프레임 크기를 변경하지 못하도록 설정 */
+    resize: none;
+}
+
+
+/* 리뷰 프레임 선택 시 */
+
+.review-textarea:focus {
+    outline: 1px solid #888888;
+}
+
+
+/* ==============================
+   13. PC 반응형 (700px 이상)
+============================== */
+
+@media screen and (min-width: 700px) {
+
+    .container {
+        max-width: 700px;
+    }
+
+}
+
+
+/* ==============================
+   14. 모바일 반응형 (500px 이하)
+============================== */
+
+@media screen and (max-width: 500px) {
+
+    .container {
+        width: 100%;
+    }
+
+    .header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 0 20px;
+    }
+
+    .rating-section {
+        max-width: 100%;
+    }
+
+    .review-section {
+        max-width: 100%;
+
+        padding-left: clamp(10px, 7.63vw, 30px);
+        padding-right: clamp(10px, 7.63vw, 30px);
+    }
+
+    .average-stars {
+        gap: 4px;
+    }
+
+    .average-stars svg {
+        width: clamp(16px, 5.6vw, 22px);
+        height: clamp(16px, 5.6vw, 22px);
+    }
+
+    .select-stars {
+        gap: 8px;
+    }
+
+}

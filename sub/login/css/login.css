@@ -1,0 +1,515 @@
+
+/* ==============================
+   1. 글로벌 설정
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --max-width: 700px;
+    --margin: 20px;
+    --columns: 4;
+    --gutter: 16px;
+    --title-size: 22px;
+    --title-weight: 500;
+    --title-color: #000000;
+}
+
+body {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+input {
+    font-family: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==============================
+   2. 전체 프레임
+============================== */
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   3. 공통 그리드
+============================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: var(--gutter);
+}
+
+
+/* ==============================
+   4. 공통 섹션 타이틀
+============================== */
+
+.section-title {
+    font-size: var(--title-size);
+    font-weight: var(--title-weight);
+    color: var(--title-color);
+}
+
+
+/* ==============================
+   5. 공통 헤더
+============================== */
+
+.header {
+    width: 100%;
+    height: 60px;
+    padding: 0 var(--margin);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* 로고 */
+
+.logo img {
+    width: 76px;
+    height: auto;
+}
+
+
+/* 헤더 메뉴 */
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-menu a,
+.header-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000000;
+}
+
+
+/* Lucide 아이콘 */
+
+.header-menu svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+}
+
+
+/* Iconify 아이콘 */
+
+.header-menu iconify-icon {
+    font-size: 24px;
+}
+
+
+/* ==============================
+   6. 메인 콘텐츠
+============================== */
+
+main {
+    width: 100%;
+    padding: 0 var(--margin);
+}
+
+
+/* ==============================
+   7. 로그인 전체 영역
+============================== */
+
+.login-section {
+    width: 100%;
+    margin-top: 20px;
+    padding: 30px 40px 45px;
+
+    background-color: #f3f3f3;
+}
+
+
+/* ==============================
+   8. 환영 문구
+============================== */
+
+.welcome {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.welcome h1 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.welcome p {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #999999;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+
+/* ==============================
+   9. SNS 로그인 영역
+============================== */
+
+.sns-login {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+
+    padding: 16px 23px 18px;
+
+    background-color: #ffffff;
+    border: 1px solid #888888;
+    border-radius: 15px;
+}
+
+.sns-login .section-title {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+
+/* SNS 공통 버튼 */
+
+.sns-btn {
+    width: 100%;
+    min-height: 28px;
+    padding: 5px 25px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+
+/* SNS 아이콘 */
+
+.sns-btn iconify-icon {
+    position: absolute;
+    left: 14px;
+    font-size: 13px;
+}
+
+
+/* 네이버 버튼 */
+
+.naver-btn {
+    background-color: #ffffff;
+    border: 1px solid #03c75a;
+    color: #03c75a;
+}
+
+
+/* 카카오 버튼 */
+
+.kakao-btn {
+    background-color: #fee500;
+    border: 1px solid #d6c500;
+    color: #000000;
+}
+
+
+/* SNS 버튼 사이 간격 */
+
+.tooltip-wrapper + .tooltip-wrapper {
+    margin-top: 14px;
+}
+
+
+/* ==============================
+   10. SNS 안내 팝업
+============================== */
+
+.tooltip-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.tooltip {
+    position: absolute;
+
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: calc(100vw - 40px);
+
+    background-color: #333333;
+    color: #ffffff;
+
+    padding: 10px 14px;
+    border-radius: 6px;
+
+    font-size: 13px;
+    text-align: center;
+
+    z-index: 10;
+
+    /* 평상시에는 숨김 */
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.2s;
+}
+
+
+/* 팝업 아래쪽 삼각형 */
+
+.tooltip::after {
+    content: "";
+    position: absolute;
+
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border: 6px solid transparent;
+    border-top-color: #333333;
+}
+
+
+/* 마우스를 올리거나 포커스하면 표시 */
+
+.tooltip-wrapper:hover .tooltip,
+.tooltip-wrapper:focus-within .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==============================
+   11. 일반회원 로그인 영역
+============================== */
+
+.member-login {
+    width: 100%;
+    max-width: 400px;
+
+    margin: 20px auto 0;
+    padding: 18px 23px;
+
+    background-color: #ffffff;
+    border: 1px solid #888888;
+    border-radius: 15px;
+}
+
+
+/* 일반회원 로그인 제목 */
+
+.member-title {
+    font-size: 14px;
+    font-weight: 500;
+
+    margin-left: 20px;
+    margin-bottom: 24px;
+}
+
+
+/* ==============================
+   12. 아이디 및 비밀번호 입력
+============================== */
+
+.login-input-area {
+    display: flex;
+    gap: 10px;
+}
+
+
+/* 입력란 그룹 */
+
+.input-group {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* 입력란 */
+
+.input-group input {
+    width: 100%;
+    height: 24px;
+
+    border: none;
+    background-color: #d9d9d9;
+
+    padding: 0 8px;
+
+    font-size: 13px;
+    color: #000000;
+}
+
+.input-group input::placeholder {
+    color: #000000;
+}
+
+
+/* 로그인 버튼 */
+
+.login-btn {
+    width: 64px;
+    flex-shrink: 0;
+
+    background-color: #999999;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==============================
+   13. 아이디 및 비밀번호 찾기
+============================== */
+
+.find-account {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+
+    margin-top: 8px;
+    padding-left: 6px;
+
+    font-size: 11px;
+}
+
+.find-account button {
+    font-size: 11px;
+    color: #000000;
+}
+
+
+/* ==============================
+   14. 회원가입 버튼
+============================== */
+
+.join-btn {
+    width: 100%;
+    height: 28px;
+
+    margin-top: 16px;
+
+    border: 1px solid #888888;
+    background-color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==============================
+   15. PC 반응형 (700px 이상)
+============================== */
+
+@media screen and (min-width: 700px) {
+
+    .container {
+        max-width: 700px;
+    }
+
+}
+
+
+/* ==============================
+   16. 모바일 반응형 (500px 이하)
+============================== */
+
+@media screen and (max-width: 500px) {
+
+    .container {
+        width: 100%;
+    }
+
+    .header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 0 20px;
+    }
+
+    .login-section {
+        padding-left: clamp(12px, 10vw, 40px);
+        padding-right: clamp(12px, 10vw, 40px);
+    }
+
+    .sns-login,
+    .member-login {
+        max-width: 100%;
+        padding-left: clamp(10px, 5.8vw, 23px);
+        padding-right: clamp(10px, 5.8vw, 23px);
+    }
+
+}
+
+/* ==============================
+   아이디 및 비밀번호 찾기 팝업
+============================== */
+
+.find-tooltip-wrapper {
+    position: relative;
+}
+
+/* 마우스를 올리면 팝업 표시 */
+
+.find-tooltip-wrapper:hover .tooltip,
+.find-tooltip-wrapper:focus-within .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
